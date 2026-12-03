@@ -90,8 +90,8 @@ main p{margin:.6rem 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:.4rem;overflow:hidden;display:flex;flex-direction:column}
 /* Figure area: swap the background for <img> when you have a figure */
 .fig{height:7.5rem;background:var(--navy) radial-gradient(circle,#f8f9fa55 1px,transparent 1.5px) 0 0/14px 14px;display:flex;align-items:flex-end;padding:.6rem .8rem;color:#f8f9fa;font-size:.8rem}
-.fig.has-img{height:10rem;padding:0;background:var(--line)}
-.fig.has-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.fig.has-img{height:11rem;padding:0;background:var(--line);transition:background .3s}
+.fig.has-img img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .card .body{padding:1rem 1rem 1.15rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
 .card h3{font:600 1.05rem/1.35 var(--sans);margin:0}
 .card p{margin:0;font-size:.96rem;line-height:1.55}
@@ -479,6 +479,26 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   }
   addEventListener('hashchange',show);
   show();
+})();
+
+/* Project cards: show each photo whole, and fill the leftover space with the photo's own edge colour */
+(function(){
+  document.querySelectorAll('.fig.has-img img').forEach(function(im){
+    function tint(){
+      try{
+        var n=32,c=document.createElement('canvas');c.width=c.height=n;
+        var x=c.getContext('2d');x.drawImage(im,0,0,n,n);
+        var d=x.getImageData(0,0,n,n).data,r=0,g=0,b=0,w=0;
+        for(var i=0;i<n;i++)for(var j=0;j<n;j++){
+          if(i>1&&i<n-2&&j>1&&j<n-2)continue;
+          var k=(i*n+j)*4,a=d[k+3]/255;
+          r+=d[k]*a;g+=d[k+1]*a;b+=d[k+2]*a;w+=a;
+        }
+        if(w>8)im.parentNode.style.background='rgb('+Math.round(r/w)+','+Math.round(g/w)+','+Math.round(b/w)+')';
+      }catch(e){}
+    }
+    if(im.complete&&im.naturalWidth)tint();else im.addEventListener('load',tint);
+  });
 })();
 </script>
 </body>
