@@ -96,9 +96,9 @@ main p{margin:.6rem 0}
 
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1.25rem;margin-top:1.25rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:.4rem;overflow:hidden;display:flex;flex-direction:column}
-.fig{height:7.5rem;background:var(--fig) radial-gradient(circle,#f8f9fa55 1px,transparent 1.5px) 0 0/14px 14px;display:flex;align-items:flex-end;padding:.6rem .8rem;color:#f8f9fa;font-size:.8rem}
-.fig.has-img{height:11rem;padding:0;background:var(--line);transition:background .3s}
-.fig.has-img img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.fig{aspect-ratio:16/10;background:var(--fig) radial-gradient(circle,#f8f9fa55 1px,transparent 1.5px) 0 0/14px 14px;display:flex;align-items:flex-end;padding:.75rem .9rem;color:#f8f9fa;font-size:.85rem;font-weight:500}
+.fig.has-img{padding:0;background:var(--line)}
+.fig.has-img img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .card .body{padding:1rem 1rem 1.15rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
 .card h3{font:600 1.05rem/1.35 var(--sans);margin:0}
 .card p{margin:0;font-size:.96rem;line-height:1.55}
@@ -183,13 +183,13 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
     <h2><span>Projects</span></h2>
     <p class="meta">Projects (research and initiatives) I’ve done in my undergraduate years</p>
     <div class="cards">
-      <article class="card"><div class="fig has-img"><img src="assets/wta1.jpg" alt="WTA Labs research grant announcement for Mapping the Nocturnal City" loading="lazy" decoding="async"></div><div class="body">
+      <article class="card"><div class="fig has-img"><img src="assets/wta1.jpg" alt="WTA Labs research grant announcement for Mapping the Nocturnal City" width="1200" height="750" loading="lazy" decoding="async"></div><div class="body">
         <h3>Mapping the Nocturnal City</h3>
         <span class="meta">Sep 2026 – present</span>
         <p>As principal investigator of a WTA Labs grant, I’m detecting BPO clusters and measuring commute inequality in Metro Cebu, then checking the results with the community.</p>
         <div class="more-row"><a href="https://www.ctu.edu.ph/2026/08/ctu-research-team-secures-grant-for-metro-cebu-bpo-mapping-commute-inequality-study/">Read the university article</a><a href="https://www.facebook.com/share/p/1dzHis9KqS/">See the announcement</a></div>
       </div></article>
-      <article class="card"><div class="fig has-img"><img src="assets/gpr.png" alt="Gaussian process regression figure" loading="lazy" decoding="async"></div><div class="body">
+      <article class="card"><div class="fig has-img"><img src="assets/gpr.png" alt="Gaussian process regression figure" width="1200" height="750" loading="lazy" decoding="async"></div><div class="body">
         <h3>Chlorophyll-a in Laguna de Bay</h3>
         <p>I used Gaussian process regression to fill gaps in satellite chlorophyll-a data over space and time, with uncertainty estimates for each value.</p>
         <p class="honor">Poster at the 6th International Electronic Conference on Remote Sensing</p>
@@ -213,20 +213,20 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
         <p>A structured, validated tool for systematically evaluating how well undergraduate theses align with the UN’s 17 Sustainable Development Goals.</p>
         <p class="honor">Presented as a Plenary Keynote at the 14th CAS Research Congress and 1st SDG Colloquium</p>
       </div></article>
-      <article class="card"><div class="fig has-img"><img src="assets/hnib.jpg" alt="Hakbang Ngayon, Iskolar Bukas: a DOST-SEI undergraduate examination reviewer" loading="lazy" decoding="async"></div><div class="body">
+      <article class="card"><div class="fig has-img"><img src="assets/hnib.jpg" alt="Hakbang Ngayon, Iskolar Bukas: a DOST-SEI undergraduate examination reviewer" width="1200" height="750" loading="lazy" decoding="async"></div><div class="body">
         <h3>Hakbang Ngayon, Iskolar Bukas: A DOST-SEI Undergraduate Examination Reviewer</h3>
         <span class="meta">Dec 2025 – Jan 2026</span>
         <p>A test reviewer and guide for the DOST-SEI Undergraduate S&amp;T scholarship, developed by the 2025–2026 Research Committee of the DOST Scholars Association of Region VII (DOST SA SIETE) for the region-wide ISKAalaman examination review.</p>
         <a class="more" href="https://forms.gle/cGz4fK3hY7DcpTgd6">Open the reviewer</a>
       </div></article>
-      <article class="card"><div class="fig has-img"><img src="assets/certifai.png" alt="The CertifAI digital agreement and trust tool" loading="lazy" decoding="async"></div><div class="body">
+      <article class="card"><div class="fig has-img"><img src="assets/certifai.png" alt="The CertifAI digital agreement and trust tool" width="1200" height="750" loading="lazy" decoding="async"></div><div class="body">
         <h3>CertifAI: Digital Agreement &amp; Trust Tool</h3>
         <span class="meta">Aug 2025 – Sep 2025</span>
         <p>An AI-integrated, blockchain-secured document tool for authenticity, trust, and efficiency in digital agreements. It combines AI for efficiency with blockchain for immutable proof, so MSMEs, freelancers, and professionals can create, sign, and verify documents with confidence.</p>
         <p class="honor">Top 6 Finalist (Digitalization Track), BPI DATA Wave Hackathon 2025</p>
         <a class="more" href="https://certif-ai.vercel.app/">Visit CertifAI</a>
       </div></article>
-      <article class="card"><div class="fig has-img"><img src="assets/lupj.png" alt="Land Use Policy journal article on land use dynamics in armed-conflict hotspots in North-East Nigeria" loading="lazy" decoding="async"></div><div class="body">
+      <article class="card"><div class="fig has-img"><img src="assets/lupj.png" alt="Land Use Policy journal article on land use dynamics in armed-conflict hotspots in North-East Nigeria" width="1200" height="750" loading="lazy" decoding="async"></div><div class="body">
         <h3>Land Dynamics from Armed-Conflicts</h3>
         <span class="meta">Oct 2024 – Jan 2025</span>
         <p>This study integrates geospatial datasets from 2000 to 2022, including armed conflict data, satellite imagery, multi-source Earth Observation data, and population statistics, to assess how armed conflict affects land use and land cover change and socioeconomic activity in conflict hotspots in North-East Nigeria.</p>
@@ -234,7 +234,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
         <p class="honor">2nd Best Research Poster Presentation, 1st Student Research Colloquium on the Statistical Sciences</p>
         <a class="more" href="https://doi.org/10.1016/j.landusepol.2025.107673">Read the paper</a>
       </div></article>
-      <article class="card"><div class="fig has-img"><img src="assets/eco.jpg" alt="The EcoSpark Climate Advocacy Program" loading="lazy" decoding="async"></div><div class="body">
+      <article class="card"><div class="fig has-img"><img src="assets/eco.jpg" alt="The EcoSpark Climate Advocacy Program" width="1200" height="750" loading="lazy" decoding="async"></div><div class="body">
         <h3>EcoSpark Climate Advocacy Program</h3>
         <span class="meta">Dec 2024</span>
         <p>A student-focused program that empowers young people to research, write, and speak about climate change. EcoWrite builds critical thinking and communication skills through article writing, and EcoVoice trains standout students to deliver climate lectures or forums.</p>
@@ -545,25 +545,6 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   show();
 })();
 
-/* Project cards: show each photo whole, and fill the leftover space with the photo's own edge colour */
-(function(){
-  document.querySelectorAll('.fig.has-img img').forEach(function(im){
-    function tint(){
-      try{
-        var n=32,c=document.createElement('canvas');c.width=c.height=n;
-        var x=c.getContext('2d');x.drawImage(im,0,0,n,n);
-        var d=x.getImageData(0,0,n,n).data,r=0,g=0,b=0,w=0;
-        for(var i=0;i<n;i++)for(var j=0;j<n;j++){
-          if(i>1&&i<n-2&&j>1&&j<n-2)continue;
-          var k=(i*n+j)*4,a=d[k+3]/255;
-          r+=d[k]*a;g+=d[k+1]*a;b+=d[k+2]*a;w+=a;
-        }
-        if(w>8)im.parentNode.style.background='rgb('+Math.round(r/w)+','+Math.round(g/w)+','+Math.round(b/w)+')';
-      }catch(e){}
-    }
-    if(im.complete&&im.naturalWidth)tint();else im.addEventListener('load',tint);
-  });
-})();
 </script>
 </body>
 </html>
