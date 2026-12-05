@@ -22,6 +22,7 @@
   --bg:linear-gradient(180deg,#040b1f 0%,#081a3f 45%,#0f3068 100%);
   --ink:#eaf2ff; --card:rgba(14,40,92,.84); --muted:#a9c1e6; --line:#2b509a;
   --bar:#051030; --bar-ink:#eaf2ff; --gold:#9cc4ff; --fig:#0b2557;
+  --gutter:1.5rem; --maxw:70rem;
   --serif:Marcellus,Georgia,serif; --sans:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;
   color-scheme:dark;
 }
@@ -44,23 +45,32 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 
 /* Top bar */
 .bar{position:sticky;top:0;z-index:5;background:var(--bar);color:var(--bar-ink)}
-.bar .in{max-width:70rem;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;gap:1.25rem;min-height:3.25rem;flex-wrap:wrap}
+.bar .in{width:min(100% - 2*var(--gutter),var(--maxw));margin:0 auto;padding:.4rem 0;display:grid;align-items:center;row-gap:.25rem;min-height:3.25rem;grid-template-columns:15rem 3.5rem minmax(0,1fr) auto}
 .bar a{text-decoration:none;font-size:.95rem;opacity:.85}
 .bar a:hover,.bar a.on{opacity:1;text-decoration:underline}
 .bar a.on{color:var(--gold)}
-.bar .brand{font:400 1.15rem var(--serif);opacity:1;margin-right:auto}
-.bar nav{display:flex;gap:1.1rem;flex-wrap:wrap}
-#theme{background:none;border:1px solid #ffffff66;color:inherit;border-radius:2rem;padding:.15rem .7rem;font:inherit;font-size:.82rem;cursor:pointer}
-@media(max-width:52rem){
-  .bar{position:relative}
-  .bar .in{flex-direction:column;align-items:center;gap:.5rem;padding-top:.75rem;padding-bottom:.75rem;text-align:center}
-  .bar .brand{margin-right:0}
-  .bar nav{justify-content:center;gap:.35rem 1.1rem}
-  .bar a{font-size:.9rem}
+/* Home: the nav starts exactly where the Welcome / Highlights column starts */
+.bar .brand{grid-column:1;grid-row:1;justify-self:start;font:400 1.15rem var(--serif);opacity:1;white-space:nowrap}
+.bar nav{grid-column:3;grid-row:1;display:flex;justify-content:flex-start;gap:.3rem 1.1rem;flex-wrap:wrap;margin:0}
+#theme{grid-column:4;grid-row:1;justify-self:end;margin-left:1.25rem;background:none;border:1px solid #ffffff66;color:inherit;border-radius:2rem;padding:.15rem .7rem;font:inherit;font-size:.82rem;cursor:pointer}
+@media(max-width:72rem){
+  .bar .in{grid-template-columns:15rem 3.5rem minmax(0,1fr)}
+  #theme{grid-column:3;grid-row:1;margin-left:0}
+  .bar nav{grid-column:3;grid-row:2;padding-bottom:.45rem}
 }
+@media(max-width:52rem){
+  .bar .in{grid-template-columns:1fr auto}
+  #theme{grid-column:2}
+  .bar nav{grid-column:1/-1}
+}
+/* Other pages: content starts at the left edge, so the nav sits on its own row at that edge */
+body:not([data-view="home"]) .bar .in{grid-template-columns:1fr auto}
+body:not([data-view="home"]) #theme{grid-column:2;grid-row:1;margin-left:0}
+body:not([data-view="home"]) .bar nav{grid-column:1/-1;grid-row:2;padding-bottom:.45rem}
+@media(max-width:52rem){.bar{position:relative}}
 
 /* Layout: sidebar + content */
-.page{position:relative;z-index:1;max-width:70rem;margin:0 auto;padding:2.5rem 1.5rem 3rem;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:3.5rem}
+.page{position:relative;z-index:1;width:min(100% - 2*var(--gutter),var(--maxw));margin:0 auto;padding:2.5rem 0 3rem;display:grid;grid-template-columns:15rem minmax(0,1fr);gap:3.5rem}
 @media(max-width:52rem){.page{grid-template-columns:1fr;gap:2rem}}
 
 .side{position:sticky;top:5.25rem;align-self:start;font-size:.97rem;text-align:center}
@@ -86,6 +96,10 @@ main h2.sub{margin-top:2.5rem}
 .shot .ph{border-radius:.4rem;overflow:hidden;background:var(--line)}
 .shot .ph img{display:block;width:100%;height:auto;max-height:26rem;object-fit:cover}
 .shot figcaption{margin-top:.5rem;font-size:.92rem;color:var(--muted);line-height:1.4}
+main h3.pub{display:flex;align-items:center;gap:.75rem;margin:2.75rem 0 .5rem;font:600 .82rem/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+main h3.pub::before{content:"";width:1.5rem;height:2px;background:var(--gold);flex:none}
+main h3.pub::after{content:"";height:1px;background:var(--line);flex:1}
+main h3.pub.first{margin-top:1.25rem}
 main h3.yr{font:400 1.35rem/1.3 var(--serif);margin:1.5rem 0 .25rem}
 
 /* Content */
@@ -391,7 +405,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
 
   <section id="news" class="view">
     <h2><span>In the News</span></h2>
-    <p>Features about my work and the initiatives I lead, as published by Cebu Technological University.</p>
+    <h3 class="pub first">From Cebu Technological University</h3>
+    <p>Features about my work and the initiatives I lead, as published by the university.</p>
     <h3 class="yr">2026</h3>
     <ul class="list">
       <li><a href="https://www.ctu.edu.ph/2026/08/ctu-research-team-secures-grant-for-metro-cebu-bpo-mapping-commute-inequality-study/"><b>CTU research team secures grant for Metro Cebu BPO mapping, commute inequality study</b></a><br><span class="meta">Cebu Technological University · Aug 28, 2026</span></li>
@@ -409,6 +424,27 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;paddi
       <li><a href="https://www.ctu.edu.ph/2024/12/%F0%9D%97%99%F0%9D%97%A6%F0%9D%97%A7%F0%9D%97%9F%F0%9D%97%A3-%F0%9D%97%96%F0%9D%97%A7%F0%9D%97%A8-%F0%9D%97%A0%F0%9D%97%96-%F0%9D%97%B0%F0%9D%97%B2%F0%9D%97%B9%F0%9D%97%B2%F0%9D%97%AF%F0%9D%97%BF/"><b>FSTLP CTU-MC celebrates product ingenuity at PIRS ’24</b></a><br><span class="meta">Cebu Technological University · Dec 18, 2024</span></li>
       <li><a href="https://www.ctu.edu.ph/research/2024/12/fstlp-ctu-mc-launches-ecospark-advocate-program/"><b>FSTLP CTU-MC launches EcoSpark Advocate Program</b></a><br><span class="meta">Cebu Technological University · Dec 14, 2024</span></li>
       <li><a href="https://www.ctu.edu.ph/2024/11/cebu-technological-university-students-clinches-champion-titles-at-11th-pitlc-in-baguio-city/"><b>Cebu Technological University Students Clinches Champion Titles at 11th PITLC in Baguio City</b></a><br><span class="meta">Cebu Technological University · Nov 30, 2024</span></li>
+    </ul>
+    <h3 class="pub">From The Nation Builder</h3>
+    <p>Stories about the student groups and research I’m part of, published by The Nation Builder, the Cebu Technological University Main Campus Press.</p>
+    <ul class="list">
+      <li><a href="https://www.facebook.com/share/p/1FLCYGUebk/"><b>FSTLP-CTU Main hosts paper modeling workshop</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1FR1aULeU4/"><b>Cebu Technological University (CTU) Main Campus’ student-led research team secured a research grant with WTA Labs Research Grants Program 2026.</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1Hp73hgjV8/"><b>CTU-Main FSTLP hosts SDiGify to turn sustainability goals into digital solutions</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1Aag5TiXHA/"><b>CTU-Main FSTLP joins FutureTHINK youth forum</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1C62ZeqApq/"><b>3 CTU-Main Stat studes bag awards in NSM contests</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1LvEbapkmy/"><b>2 FSTLP officers advance to Top 6 in BPI DATA Wave ’25</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1cmMsYr2Bk/"><b>CTU-Main Math, Stat studes dominate in regional data fest</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1FbRSByWoi/"><b>CTU-MC FSTLP holds Research Capacity-Building Seminar on Publication Practices</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/19zJjEyVnq/"><b>CTU-MC BS Stat stude wins 2nd Best Poster at UP Cebu Research Colloquium</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1dHWW9JgVb/"><b>CTU-MC FSTLP conducts Premier Research Congress ’25</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1CVC3HuVeb/"><b>CTU-MC FSTLP sparks innovation at SciTecholastic Fair ’25</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1FjBewvyS5/"><b>CTU-MC FSTLP hosts AghamHayag STEM Webinar Series</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1NQVoT62AU/"><b>CTU-MC FSTLP hosts PIRS ’24</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1EZrN8L6VP/"><b>CebuTech FSTLP studes triumph twofold at 11th PITLC</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1AG5srUiVy/"><b>CebuTech Main FSTLP, SSG pilot first Research Congress</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1AAkpPLruj/"><b>CTU Statistics Studes bag Bronze in Intercollegiate Math-Stat Tilt</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
+      <li><a href="https://www.facebook.com/share/p/1STezm5vZF/"><b>CTU Scholars bag 2nd runner-up in DOST Interschool Quiz Bowl</b></a><br><span class="meta">The Nation Builder · CTU Main Campus Press</span></li>
     </ul>
   </section>
 
